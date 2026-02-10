@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shan & Abol Healing Website</title>
+<style>
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #ffd1dc, #ffe5a5);
+    color: #333;
+  }
+  h1, h2 {
+    text-align: center;
+  }
+  .container {
+    max-width: 900px;
+    margin: auto;
+    padding: 20px;
+  }
+
+  /* PASSWORD SCREEN */
+  #password-screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+  }
+  #password-input {
+    padding: 10px;
+    font-size: 1em;
+    width: 150px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    border: 1px solid #333;
+    text-align: center;
+  }
+  #password-btn {
+    padding: 10px 20px;
+    font-size: 1em;
+    border: none;
+    border-radius: 5px;
+    background: #ff7bac;
+    color: white;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+  #password-btn:hover {
+    background: #ff4f91;
+  }
+
+  /* MAIN CONTENT */
+  #main-content {
+    display: none;
+  }
+
+  /* TIMELINE CARDS */
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-top: 30px;
+  }
+  .card {
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0px 5px 15px rgba(0,0,0,0.1);
+    position: relative;
+    transition: transform 0.3s;
+    cursor: pointer;
+  }
+  .card:hover {
+    transform: scale(1.03);
+  }
+  .reflection {
+    display: none;
+    margin-top: 10px;
+    padding: 10px;
+    background: #ffe5a5;
+    border-radius: 5px;
+  }
+
+  /* QUESTIONS SECTION */
+  .questions {
+    margin-top: 50px;
+  }
+  .question-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 15px;
+    box-shadow: 0px 5px 15px rgba(0,0,0,0.1);
+  }
+  .question-card input {
+    width: 100%;
+    padding: 8px;
+    margin-top: 10px;
+    border-radius: 5px;
+    border: 1px solid #333;
+  }
+  .question-card button {
+    margin-top: 10px;
+    padding: 8px 12px;
+    background: #ff7bac;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  .question-card button:hover {
+    background: #ff4f91;
+  }
+
+  /* MINI GAME SECTION */
+  #game-section {
+    margin-top: 40px;
+    text-align: center;
+  }
+  .heart {
+    width: 30px;
+    height: 30px;
+    position: absolute;
+    background: red;
+    clip-path: polygon(50% 0%, 61% 7%, 68% 20%, 68% 30%, 50% 60%, 32% 30%, 32% 20%, 39% 7%);
+    animation: floatUp 5s linear infinite;
+  }
+  @keyframes floatUp {
+    0% { transform: translateY(0) scale(1); opacity: 1;}
+    100% { transform: translateY(-600px) scale(0.5); opacity: 0;}
+  }
+</style>
+</head>
+<body>
+
+<!-- PASSWORD SCREEN -->
+<div id="password-screen">
+  <h1>Welcome to Our Healing Space</h1>
+  <p>Enter our birthdays to unlock</p>
+  <input type="password" id="password-input" placeholder="DDMM">
+  <button id="password-btn">Enter</button>
+  <p id="password-msg" style="color:red;"></p>
+</div>
+
+<!-- MAIN CONTENT -->
+<div id="main-content" class="container">
+  <h1>Shan & Abol</h1>
+  <h2>Our Story</h2>
+
+  <div class="timeline">
+    <div class="card">
+      We met at school we were 17 it was soo good and we really loved each other then long distance came
+      <div class="reflection">Click to reflect how we felt in that moment</div>
+    </div>
+    <div class="card">
+      Key moments are walking in karura at night
+      <div class="reflection">Click to reflect on this memory</div>
+    </div>
+    <div class="card">
+      Playing at the swampy field with Lee
+      <div class="reflection">Click to reflect on this memory</div>
+    </div>
+    <div class="card">
+      Inside jokes and always choosing each other
+      <div class="reflection">Click to reflect on this memory</div>
+    </div>
+    <div class="card">
+      Me crying in school the whole day cause he sent a worker my medicine
+      <div class="reflection">Click to reflect on this memory</div>
+    </div>
+    <div class="card">
+      I genuinely miss all that
+      <div class="reflection">Click to reflect on this memory</div>
+    </div>
+  </div>
+
+  <!-- QUESTIONS / CHECK-IN SECTION -->
+  <div class="questions">
+    <h2>Questions for Each Other</h2>
+
+    <div class="question-card">
+      <p>What can we do to understand each other better?</p>
+      <input type="text" placeholder="Your answer...">
+      <button onclick="alert('Answer saved!')">Save</button>
+    </div>
+
+    <div class="question-card">
+      <p>What is one thing I can do to make you feel loved today?</p>
+      <input type="text" placeholder="Your answer...">
+      <button onclick="alert('Answer saved!')">Save</button>
+    </div>
+
+    <div class="question-card">
+      <p>What’s a mistake we can work on together to fix?</p>
+      <input type="text" placeholder="Your answer...">
+      <button onclick="alert('Answer saved!')">Save</button>
+    </div>
+  </div>
+
+  <!-- MINI GAME SECTION -->
+  <div id="game-section">
+    <h2>Mini Game: Catch the Hearts!</h2>
+    <p>Click the falling hearts to show some love 💖</p>
+    <div id="game-area" style="position:relative; height:400px; overflow:hidden; border:2px solid #ff7bac; border-radius:10px; margin:20px 0;"></div>
+    <p>Score: <span id="score">0</span></p>
+  </div>
+</div>
+
+<script>
+  // PASSWORD FUNCTIONALITY
+  const passwordBtn = document.getElementById('password-btn');
+  const passwordInput = document.getElementById('password-input');
+  const passwordMsg = document.getElementById('password-msg');
+  const mainContent = document.getElementById('main-content');
+  const passwordScreen = document.getElementById('password-screen');
+
+  passwordBtn.addEventListener('click', () => {
+    if(passwordInput.value === '2203'){
+      passwordScreen.style.display = 'none';
+      mainContent.style.display = 'block';
+      createHearts();
+    } else {
+      passwordMsg.textContent = 'Incorrect password, try again!';
+    }
+  });
+
+  // REFLECTION TOGGLE
+  const cards = document.querySelectorAll('.card');
+  cards.forEach(card => {
+    card.addEventListener('click', () => {
+      const reflection = card.querySelector('.reflection');
+      reflection.style.display = reflection.style.display === 'block' ? 'none' : 'block';
+    });
+  });
+
+  // MINI GAME HEARTS
+  let score = 0;
+  function createHearts(){
+    const gameArea = document.getElementById('game-area');
+    setInterval(() => {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.style.left = Math.random() * (gameArea.clientWidth - 30) + 'px';
+      heart.addEventListener('click', () => {
+        score += 1;
+        document.getElementById('score').textContent = score;
+        heart.remove();
+      });
+      gameArea.appendChild(heart);
+      setTimeout(() => {
+        if(heart.parentNode) heart.remove();
+      }, 5000);
+    }, 800);
+  }
+</script>
+
+</body>
+</html>
